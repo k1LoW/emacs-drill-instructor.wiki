@@ -1,1 +1,37 @@
-Welcome to the emacs-drill-instructor wiki!
+h1. 鬼軍曹.el
+
+Emacsキーバインド強制Emacs Lisp / Enforce key-bind of Emacs.
+
+!http://github.com/k1LoW/emacs-drill-instructor/tree/master%2Fdocuments%2Fdrill-instructor_el.png?raw=true!
+
+h2. What's this?
+
+このEmacs LispはEmacsキーバインドを強制するマイナーモードです。
+M-x drill-instructorでとたんにカーソルキー、BackSpaceキー、Enterキー、TABキーが使用できなくなります。
+さらにC-hにdelete-backword-charが設定されます。
+
+* He prohibits you from using cursor key. Use C-f,C-b,C-p,C-n!
+* He prohibits you from using backspace key. Use C-h!
+* He prohibits you from using enter key. Use C-m!
+* He prohibits you from using TAB key. Use C-i!
+
+h2. Install
+
+bc. (require 'drill-instructor)
+
+起動時に鬼軍曹を呼び出したいときは追加で以下のように設定してください。
+
+bc. (setq drill-instructor-global t)
+
+h2. Settings
+
+鬼軍曹を呼び出したくないメジャーモードがある場合は以下のようにリストに追加してください。
+
+bc. (add-to-list 'drill-instructor-unset-major-mode-list '***-mode)
+
+h2. Commands
+
+h3. Run minor mode
+
+|_. Command |_. Function|_. |
+|-|drill-instructor|鬼軍曹を呼び出します。|
